@@ -1,0 +1,280 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PAN & Enterprise Details",
+  "step": 2,
+  "generatedAt": "2026-07-02T21:49:19.870Z",
+  "source": "https://udyamregistration.gov.in",
+  "fields": [
+    {
+      "fieldKey": "panNumber",
+      "label": "PAN Number",
+      "type": "string",
+      "inputType": "text",
+      "required": true,
+      "pattern": "^[A-Z]{5}[0-9]{4}[A-Z]{1}$",
+      "patternDescription": "PAN: 5 uppercase letters, 4 digits, 1 uppercase letter",
+      "minLength": 10,
+      "maxLength": 10,
+      "domId": "txtPAN",
+      "domName": "ctl00$ContentPlaceHolder1$txtPAN",
+      "scrapedLive": false,
+      "note": "Selector not found – using IT-documented PAN attributes"
+    },
+    {
+      "fieldKey": "nameAsPerPan",
+      "label": "Name as per PAN",
+      "type": "string",
+      "inputType": "text",
+      "required": true,
+      "pattern": "^[A-Za-z][A-Za-z .'-]{1,98}[A-Za-z]$",
+      "patternDescription": "Name as per PAN card: letters, spaces, dots; 2-100 chars",
+      "minLength": 2,
+      "maxLength": 100,
+      "domId": "txtPANName",
+      "domName": "ctl00$ContentPlaceHolder1$txtPANName",
+      "scrapedLive": false,
+      "note": "Selector not found – using Udyam-documented attributes"
+    },
+    {
+      "fieldKey": "dateOfIncorporation",
+      "label": "Date of Incorporation / Commencement",
+      "type": "string",
+      "inputType": "date",
+      "required": true,
+      "domId": "txtDOI",
+      "domName": "ctl00$ContentPlaceHolder1$txtDOI",
+      "scrapedLive": false,
+      "note": "Selector not found"
+    },
+    {
+      "fieldKey": "organisationType",
+      "label": "Type of Organisation",
+      "type": "string",
+      "inputType": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "1",
+          "text": "Proprietorship"
+        },
+        {
+          "value": "2",
+          "text": "Partnership"
+        },
+        {
+          "value": "3",
+          "text": "Hindu Undivided Family"
+        },
+        {
+          "value": "4",
+          "text": "Private Limited Company"
+        },
+        {
+          "value": "5",
+          "text": "Public Limited Company"
+        },
+        {
+          "value": "6",
+          "text": "Limited Liability Partnership"
+        },
+        {
+          "value": "7",
+          "text": "Co-operative Society"
+        },
+        {
+          "value": "8",
+          "text": "Others"
+        }
+      ],
+      "enum": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "domId": "ddlOrganisation",
+      "domName": "ctl00$ContentPlaceHolder1$ddlOrganisation",
+      "scrapedLive": false,
+      "note": "Options from official Udyam documentation"
+    },
+    {
+      "fieldKey": "gender",
+      "label": "Gender",
+      "type": "string",
+      "inputType": "radio",
+      "required": true,
+      "options": [
+        {
+          "value": "M",
+          "label": "Male"
+        },
+        {
+          "value": "F",
+          "label": "Female"
+        },
+        {
+          "value": "O",
+          "label": "Others"
+        }
+      ],
+      "enum": [
+        "M",
+        "F",
+        "O"
+      ],
+      "domId": "rblGender",
+      "domName": "ctl00$ContentPlaceHolder1$rblGender",
+      "scrapedLive": false,
+      "note": "Selector not found"
+    },
+    {
+      "fieldKey": "socialCategory",
+      "label": "Social Category",
+      "type": "string",
+      "inputType": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "GEN",
+          "text": "General"
+        },
+        {
+          "value": "SC",
+          "text": "Scheduled Caste"
+        },
+        {
+          "value": "ST",
+          "text": "Scheduled Tribe"
+        },
+        {
+          "value": "OBC",
+          "text": "Other Backward Class"
+        }
+      ],
+      "enum": [
+        "GEN",
+        "SC",
+        "ST",
+        "OBC"
+      ],
+      "domId": "ddlCategory",
+      "domName": "ctl00$ContentPlaceHolder1$ddlCategory",
+      "scrapedLive": false,
+      "note": "From official Udyam documentation"
+    },
+    {
+      "fieldKey": "speciallyAbled",
+      "label": "Specially Abled",
+      "type": "string",
+      "inputType": "radio",
+      "required": true,
+      "options": [
+        {
+          "value": "Y",
+          "label": "Yes"
+        },
+        {
+          "value": "N",
+          "label": "No"
+        }
+      ],
+      "enum": [
+        "Y",
+        "N"
+      ],
+      "domId": "rblSpeciallyAbled",
+      "domName": "ctl00$ContentPlaceHolder1$rblSpeciallyAbled",
+      "scrapedLive": false,
+      "note": "Selector not found"
+    },
+    {
+      "fieldKey": "mobileNumber",
+      "label": "Mobile Number",
+      "type": "string",
+      "inputType": "tel",
+      "required": true,
+      "pattern": "^[6-9][0-9]{9}$",
+      "patternDescription": "Indian mobile number: starts 6-9, total 10 digits",
+      "minLength": 10,
+      "maxLength": 10,
+      "domId": "txtMobile",
+      "domName": "ctl00$ContentPlaceHolder1$txtMobile",
+      "scrapedLive": false,
+      "note": "Selector not found"
+    },
+    {
+      "fieldKey": "emailAddress",
+      "label": "Email Address",
+      "type": "string",
+      "inputType": "email",
+      "required": false,
+      "pattern": "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$",
+      "patternDescription": "Valid email address",
+      "maxLength": 100,
+      "domId": "txtEmail",
+      "domName": "ctl00$ContentPlaceHolder1$txtEmail",
+      "scrapedLive": false,
+      "note": "Selector not found"
+    },
+    {
+      "fieldKey": "enterpriseName",
+      "label": "Name of Enterprise / Business",
+      "type": "string",
+      "inputType": "text",
+      "required": true,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9 .,&()'/-]{0,148}$",
+      "patternDescription": "Enterprise name: alphanumeric + common punctuation; max 150 chars",
+      "minLength": 1,
+      "maxLength": 150,
+      "domId": "txtEnterpriseName",
+      "domName": "ctl00$ContentPlaceHolder1$txtEnterpriseName",
+      "scrapedLive": false,
+      "note": "Selector not found"
+    },
+    {
+      "fieldKey": "txtadharno",
+      "label": "1. Aadhaar Number",
+      "type": "string",
+      "inputType": "text",
+      "required": false,
+      "maxLength": 12,
+      "placeholder": "Your Aadhaar No",
+      "domId": "ctl00_ContentPlaceHolder1_txtadharno",
+      "domName": "ctl00$ContentPlaceHolder1$txtadharno",
+      "scrapedLive": true
+    },
+    {
+      "fieldKey": "txtownername",
+      "label": "2. Name of Entrepreneur",
+      "type": "string",
+      "inputType": "text",
+      "required": false,
+      "maxLength": 100,
+      "placeholder": "Name as per Aadhaar",
+      "domId": "ctl00_ContentPlaceHolder1_txtownername",
+      "domName": "ctl00$ContentPlaceHolder1$txtownername",
+      "scrapedLive": true
+    },
+    {
+      "fieldKey": "chkDecarationA",
+      "label": "chkDecarationA",
+      "type": "boolean",
+      "inputType": "checkbox",
+      "required": false,
+      "domId": "ctl00_ContentPlaceHolder1_chkDecarationA",
+      "domName": "ctl00$ContentPlaceHolder1$chkDecarationA",
+      "scrapedLive": true
+    }
+  ],
+  "fieldCount": 13,
+  "metadata": {
+    "scrapedLive": 3,
+    "fromFallback": 10,
+    "regexSource": "UIDAI / CBDT / Udyam Official Documentation"
+  },
+  "warning": "PAN fields were not visible in the live DOM. This is expected – Step 2 requires a valid Aadhaar OTP from Step 1. Field definitions are sourced from official Udyam documentation."
+}

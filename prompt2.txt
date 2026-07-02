@@ -1,0 +1,86 @@
+in scrapper folder make 
+src/puppeteer
+launchBrowser.js{
+    launchBrowser,newpage,closepage
+    launches debugging 
+    set navigation timeouts
+    newpage helper block unnecessary resources for fast scrapping 
+    closebrowser helper for cleanup 
+}
+scrapeStep1Aadhaar.js{
+    step1 Aadhar{
+        Aadhar fields form the live DOM
+        Aadhar number input:
+            id
+            name
+            maxLength
+            input type
+            pattern attribute
+        Name of Entrepreneur:
+            id
+            name
+            maxLength
+            input type
+
+        Consent CheckBox:
+            id
+            name
+            label text
+        validate and generate OTP button:
+            id
+            name
+            label text (declaration)  
+    }
+    error handling if sleectors not found
+    a clear error
+    export defualt function
+}
+scrapeStep2Pan.js{
+    step 2 PAN {
+        use duummy data and validate 
+        use try catch block
+        atemept validation
+        complete the fucntion steps  
+        export default function 
+    }
+}
+src/parser
+cheerioParser.js{
+    take raw HTML from page content and parse it into object array use cheerioParser
+    parseform(html)
+    load html into cheerio
+    select all input sleect textarea inside the target form
+    for each element extract :
+        name
+        id
+        type
+        label
+        required attribute
+
+    return{} of same
+
+export
+}
+schema/buildSchema.js{
+    convert the raw passed field from pupetteer and cheerio and convert it into final clean json
+
+    build schema(step , title, rawfields)
+    map raw fields name
+    ovveride with know correct regEx form UIDAI/PAN formats 
+    return final schem aobject{}
+    save schema(schema object)
+    writre json to scrapper
+
+    export (build and save)
+}
+index.js{
+    import above file fucntions
+    run scrapeStep1-parse->build schema
+    try step2>parse>if success build else save
+    console mlog summary whcihc steps were auto scrapped
+}
+node src/index.js 
+
+now this is basic layout of all fucntions add imrovements in scope of reliability and web scrap the information
+and scrapper/output
+step1_schema,step2_schema shoudl be auto generated followed by exection of scrapper 

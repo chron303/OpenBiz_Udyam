@@ -1,0 +1,78 @@
+openbiz-udyam-clone/
+│
+├── scraper/                          # Web Scraping module
+│   ├── src/
+│   │   ├── puppeteer/
+│   │   │   ├── launchBrowser.js       # browser/session setup
+│   │   │   ├── scrapeStep1Aadhaar.js  # navigates + extracts Aadhaar step DOM
+│   │   │   └── scrapeStep2Pan.js      # navigates + extracts PAN step DOM (post-postback)
+│   │   ├── parser/
+│   │   │   └── cheerioParser.js       # parses rendered HTML into field objects
+│   │   ├── schema/
+│   │   │   └── buildSchema.js         # converts parsed fields → JSON schema format
+│   │   └── index.js                   # orchestrator: run scrape → build schema → save
+│   ├── output/
+│   │   ├── step1_schema.json
+│   │   └── step2_schema.json
+│   ├── package.json
+│   └── README.md
+│
+├── backend/                          # REST API + DB
+│   ├── src/
+│   │   ├── config/
+│   │   │   ├── db.js                  # Postgres/Supabase connection
+│   │   │   └── env.js                 # env var loader
+│   │   ├── routes/
+│   │   │   ├── aadhaar.routes.js      # /api/aadhaar/validate, /verify-otp
+│   │   │   ├── pan.routes.js          # /api/pan/validate
+│   │   │   ├── register.routes.js     # /api/register, /api/register/:id
+│   │   │   └── schema.routes.js       # /api/schema/:step
+│   │   ├── controllers/
+│   │   │   ├── aadhaar.controller.js
+│   │   │   ├── pan.controller.js
+│   │   │   └── register.controller.js
+│   │   ├── services/
+│   │   │   ├── otp.service.js         # generate, hash, verify, TTL cleanup
+│   │   │   ├── jwt.service.js         # sign/verify step1 & step2 tokens
+│   │   │   ├── validation.service.js  # regex checks: aadhaar, pan, otp
+│   │   │   └── hash.service.js        # aadhaar/otp hashing helper
+│   │   ├── middlewares/
+│   │   │   ├── requireStep1Token.js
+│   │   │   ├── requireStep2Token.js
+│   │   │   ├── rateLimiter.js         # for 429 cases
+│   │   │   └── errorHandler.js        # centralized error → status code mapping
+│   │   ├── models/  (or prisma schema / SQLAlchemy models)
+│   │   │   ├── registration.model.js
+│   │   │   └── otpSession.model.js
+│   │   ├── db/
+│   │   │   ├── migrations/
+│   │   │   │   └── 001_init.sql       # registrations + otp_sessions tables
+│   │   │   └── schema.prisma          # if using Prisma
+│   │   ├── app.js                     # express app setup
+│   │   └── server.js                  # entry point
+│   ├── tests/
+│   │   ├── unit/
+│   │   │   ├── validation.test.js     # invalid PAN, aadhaar, otp cases
+│   │   │   └── jwt.test.js
+│   │   └── integration/
+│   │       ├── aadhaar.routes.test.js
+│   │       ├── pan.routes.test.js
+│   │       └── register.routes.test.js
+│   ├── .env.example
+│   ├── package.json
+│   └── README.md
+│
+├── frontend/                         # (placeholder for now, build later)
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   └── schema/                    # consumes scraper's output JSON
+│   ├── package.json
+│   └── README.md
+│
+├── prompt.txt                        # your Antigravity build rules/prompt
+├── architecture.md                   # written version of your hand-drawn diagram
+└── README.md
+
+
+copy the above file structure and create a folder structure in my system without adding any content in any file

@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Aadhaar Verification & OTP",
+  "step": 1,
+  "generatedAt": "2026-07-02T21:49:07.717Z",
+  "source": "https://udyamregistration.gov.in",
+  "fields": [
+    {
+      "fieldKey": "entrepreneurName",
+      "label": "Name of Entrepreneur / Owner",
+      "type": "string",
+      "inputType": "text",
+      "required": true,
+      "pattern": "^[A-Za-z][A-Za-z .'-]{1,98}[A-Za-z]$",
+      "patternDescription": "Full name: letters, spaces, dots, hyphens; 2-100 chars",
+      "minLength": 2,
+      "maxLength": 100,
+      "domId": "txtOwnerName",
+      "domName": "txtOwnerName",
+      "scrapedLive": false,
+      "note": "Selector not found – using Udyam-documented attributes"
+    },
+    {
+      "fieldKey": "consentCheckbox",
+      "label": "Consent Declaration",
+      "type": "boolean",
+      "inputType": "checkbox",
+      "required": false,
+      "consentText": "I hereby consent to use my Aadhaar for Udyam Registration",
+      "domId": "ctl00_ContentPlaceHolder1_chkDecarationA",
+      "domName": "ctl00$ContentPlaceHolder1$chkDecarationA",
+      "scrapedLive": true
+    },
+    {
+      "fieldKey": "txtadharno",
+      "label": "1. Aadhaar Number",
+      "type": "string",
+      "inputType": "text",
+      "required": false,
+      "maxLength": 12,
+      "placeholder": "Your Aadhaar No",
+      "domId": "ctl00_ContentPlaceHolder1_txtadharno",
+      "domName": "ctl00$ContentPlaceHolder1$txtadharno",
+      "scrapedLive": true
+    },
+    {
+      "fieldKey": "txtownername",
+      "label": "2. Name of Entrepreneur",
+      "type": "string",
+      "inputType": "text",
+      "required": false,
+      "maxLength": 100,
+      "placeholder": "Name as per Aadhaar",
+      "domId": "ctl00_ContentPlaceHolder1_txtownername",
+      "domName": "ctl00$ContentPlaceHolder1$txtownername",
+      "scrapedLive": true
+    }
+  ],
+  "fieldCount": 4,
+  "metadata": {
+    "scrapedLive": 3,
+    "fromFallback": 1,
+    "regexSource": "UIDAI / CBDT / Udyam Official Documentation"
+  }
+}

@@ -1,0 +1,22 @@
+{
+    "name": "udyam-scraper",
+    "version": "1.0.0",
+    "description": "Scrapes Udyam registration Step 1 (Aadhaar) and Step 2 (PAN) form structure into JSON schema",
+    "main": "src/index.js",
+    "type": "module",
+    "scripts": {
+        "scrape": "node src/index.js",
+        "scrape:step1": "node src/puppeteer/scrapeStep1Aadhaar.js",
+        "scrape:step2": "node src/puppeteer/scrapeStep2Pan.js"
+    },
+    "dependencies": {
+        "puppeteer": "^22.0.0",
+        "cheerio": "^1.0.0"
+    },
+    "devDependencies": {
+        "nodemon": "^3.0.0"
+    },
+    "engines": {
+        "node": ">=18.0.0"
+    }
+}

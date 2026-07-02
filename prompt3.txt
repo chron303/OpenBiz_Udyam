@@ -1,0 +1,87 @@
+in backend folder
+complete src/config->all fields
+setup connection with postgress database supabase and generate .env accordingly with jwt secrey otp expiry port
+
+
+src/routes
+aadhar.routes.js{
+    POST api/aadhaar/validate{
+        if ok->200 status code
+        if fails-> 400 status code 
+
+    }
+    POST api/aadhaar/verify-otp{
+        if ok->200 status code
+        if fails->400 status code
+        if server refuse to authorize->403 status code
+        if resource is moved or deleted->410 status code
+    }
+}
+pan.routes.js{
+    POST api/pan/validate->same status codes as aadhar/validate{
+        require step 1 middleware completed to prtect the route 
+        only accessible when user passes aadhar +otp
+    POST api/pan/register->eveything everifies if ok 200
+    same status code as aadhat/verify-otp
+
+    }
+}
+register.routes.js{
+    POST api/register/id
+    GET api/register/id
+    wires url to register contorllers + auth middlewares
+}
+schema.routes.js{
+    GET api/schema/:step
+    serves the scrapped json 
+    gets scarpped answer of fields to show in step 1 and get it without actual harcoding on frontend
+
+}
+src/contorllers
+aadhaar.controller.js{
+verify aaddhar 
+verify otp
+}
+pan.controller.js{
+    valdiatePAn
+}
+register.controller.js{
+    cerate and generate registratoions 
+}
+->generate  a random 6 digit code with shared otp sessions and cleanup otp fucntionality 
+
+->jwt token creation and chekcing of signstep1 and signstep2 and verify token
+
+->validation of aadhar pan thrpugh regex rule and valdiate otp and add condtional form fields to complete 
+
+->return aadhar number an dotp in hashed version  comapare raw and hashed value 
+
+->middlewares{
+    step 1 check if compleetd then only move to pan verification
+
+    step 2 pan shoudl be verified 
+
+    ratelimit on sensitive endpoints
+
+    error handler 
+
+
+    
+}
+->models{
+    registration TABLE->
+    create read update in registrayion table 
+    file with direct connectionto registartion table 
+    create find byaadhar find by id
+
+    OTP TABLE->
+    creatotpseesion findbysessionid
+    deleere expired
+
+}
+db/migrations {
+    registaryion table and otp table creation in postgress
+}
+complete the testing folder named test with unit and integration tetsing
+
+comeplete the backend folder architecture with the basic layout of each fucntion middleware controller and routes with model and schema defined above handle the errors and make sure to include orm postgress and drizlle kit for migrate and generate tables in supabase and postgress all the api endpoints should be routed and responded accordingly .
